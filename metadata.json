@@ -1,0 +1,7 @@
+{
+  "name": "Pizza Master - Delivery App",
+  "description": "A high-performance, mobile-first pizza ordering and management system with a sleek dark theme and red accents.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
