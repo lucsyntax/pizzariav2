@@ -1,0 +1,159 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5] [cursor=pointer]:
+      - generic [ref=e6]:
+        - img [ref=e7]
+        - text: Sua Localização
+      - generic [ref=e9]:
+        - generic [ref=e10]: Rua das Pizzas, 123 - Centro
+        - img [ref=e11]
+    - generic [ref=e13]:
+      - button "Rastrear Pedido" [ref=e14] [cursor=pointer]:
+        - img [ref=e15]
+      - button [ref=e18] [cursor=pointer]:
+        - img [ref=e19]
+  - main [ref=e21]:
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e25]:
+          - img [ref=e27]
+          - img [ref=e30]
+        - generic [ref=e32]:
+          - generic [ref=e33]: "Delivery Time: 10-20 min"
+          - generic [ref=e34]: "Charge: 3.5$ • Min. Order: 27$"
+      - button "Admin" [ref=e36] [cursor=pointer]
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - img [ref=e39]
+          - textbox "Pesquisar pizzas..." [ref=e41]
+        - button [ref=e42] [cursor=pointer]:
+          - img [ref=e43]
+      - generic [ref=e45]:
+        - generic [ref=e46]:
+          - generic [ref=e47]: HOT DEAL
+          - heading "Vai ser um dia ótimo!" [level=3] [ref=e48]
+          - paragraph [ref=e49]: Entrega grátis e 10% de cashback
+          - button "PEDIR AGORA" [ref=e50] [cursor=pointer]
+        - generic:
+          - img "Delicious Pizza"
+      - generic [ref=e53]:
+        - generic [ref=e54]:
+          - heading "Categorias" [level=2] [ref=e55]
+          - button "Ver todas" [ref=e56] [cursor=pointer]
+        - generic [ref=e81]:
+          - button "Tudo Tudo" [ref=e82] [cursor=pointer]:
+            - img "Tudo" [ref=e84]
+            - generic [ref=e85]: Tudo
+          - button "Clássicas Clássicas" [ref=e86] [cursor=pointer]:
+            - img "Clássicas" [ref=e88]
+            - generic [ref=e89]: Clássicas
+          - button "Artesanais Artesanais" [ref=e90] [cursor=pointer]:
+            - img "Artesanais" [ref=e92]
+            - generic [ref=e93]: Artesanais
+          - button "Favoritas Favoritas" [ref=e94] [cursor=pointer]:
+            - img "Favoritas" [ref=e96]
+            - generic [ref=e97]: Favoritas
+          - button "Especiais Especiais" [ref=e98] [cursor=pointer]:
+            - img "Especiais" [ref=e100]
+            - generic [ref=e101]: Especiais
+          - button "Bebidas Bebidas" [ref=e102] [cursor=pointer]:
+            - img "Bebidas" [ref=e104]
+            - generic [ref=e105]: Bebidas
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - heading "Escolhas para Você 🔥" [level=2] [ref=e60]
+          - button "Ver todas" [ref=e61] [cursor=pointer]
+        - generic [ref=e62]:
+          - generic [ref=e106] [cursor=pointer]:
+            - generic [ref=e107]:
+              - img "Pepperoni Classic" [ref=e109]
+              - generic [ref=e110]:
+                - img [ref=e111]
+                - generic [ref=e113]: "4.8"
+            - generic [ref=e114]:
+              - generic [ref=e115]:
+                - heading "Pepperoni Classic" [level=4] [ref=e116]
+                - button [ref=e117]:
+                  - img [ref=e118]
+              - paragraph [ref=e120]: 25-30 min • Clássicas
+              - generic [ref=e121]:
+                - generic [ref=e123]: R$ 45.90
+                - button [ref=e124]:
+                  - img [ref=e125]
+          - generic [ref=e127] [cursor=pointer]:
+            - generic [ref=e128]:
+              - img "Margherita Premium" [ref=e130]
+              - generic [ref=e131]:
+                - img [ref=e132]
+                - generic [ref=e134]: "4.9"
+            - generic [ref=e135]:
+              - generic [ref=e136]:
+                - heading "Margherita Premium" [level=4] [ref=e137]
+                - button [ref=e138]:
+                  - img [ref=e139]
+              - paragraph [ref=e141]: 20-25 min • Artesanais
+              - generic [ref=e142]:
+                - generic [ref=e144]: R$ 52.00
+                - button [ref=e145]:
+                  - img [ref=e146]
+          - generic [ref=e148] [cursor=pointer]:
+            - generic [ref=e149]:
+              - img "Frango com Catupiry" [ref=e151]
+              - generic [ref=e152]:
+                - img [ref=e153]
+                - generic [ref=e155]: "4.7"
+            - generic [ref=e156]:
+              - generic [ref=e157]:
+                - heading "Frango com Catupiry" [level=4] [ref=e158]
+                - button [ref=e159]:
+                  - img [ref=e160]
+              - paragraph [ref=e162]: 30-35 min • Favoritas
+              - generic [ref=e163]:
+                - generic [ref=e165]: R$ 48.50
+                - button [ref=e166]:
+                  - img [ref=e167]
+          - generic [ref=e169] [cursor=pointer]:
+            - generic [ref=e170]:
+              - img "Quattro Formaggi" [ref=e172]
+              - generic [ref=e173]:
+                - img [ref=e174]
+                - generic [ref=e176]: "4.6"
+            - generic [ref=e177]:
+              - generic [ref=e178]:
+                - heading "Quattro Formaggi" [level=4] [ref=e179]
+                - button [ref=e180]:
+                  - img [ref=e181]
+              - paragraph [ref=e183]: 25-30 min • Especiais
+              - generic [ref=e184]:
+                - generic [ref=e186]: R$ 55.00
+                - button [ref=e187]:
+                  - img [ref=e188]
+          - generic [ref=e190] [cursor=pointer]:
+            - generic [ref=e191]:
+              - img "Calabresa Especial" [ref=e193]
+              - generic [ref=e194]:
+                - img [ref=e195]
+                - generic [ref=e197]: "4.7"
+            - generic [ref=e198]:
+              - generic [ref=e199]:
+                - heading "Calabresa Especial" [level=4] [ref=e200]
+                - button [ref=e201]:
+                  - img [ref=e202]
+              - paragraph [ref=e204]: 20-25 min • Clássicas
+              - generic [ref=e205]:
+                - generic [ref=e207]: R$ 42.90
+                - button [ref=e208]:
+                  - img [ref=e209]
+  - navigation [ref=e64]:
+    - button "Início" [ref=e65] [cursor=pointer]:
+      - img [ref=e66]
+      - generic [ref=e68]: Início
+    - button "Pedidos" [ref=e69] [cursor=pointer]:
+      - img [ref=e70]
+      - generic [ref=e72]: Pedidos
+    - button "Carteira" [ref=e73] [cursor=pointer]:
+      - img [ref=e74]
+      - generic [ref=e76]: Carteira
+    - button "Perfil" [ref=e77] [cursor=pointer]:
+      - img [ref=e78]
+      - generic [ref=e80]: Perfil

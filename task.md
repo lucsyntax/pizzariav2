@@ -25,4 +25,5 @@
 - [x] Create `ResponsiveContainer` Wrapper
 - [x] Refactor `App` State for Dual View
 - [x] Implement Desktop Side Panel (Cart/Details)
-- [/] Verify Mobile Regression
+- [x] Verify Mobile Regression
+- [x] Update Pizza & Category Images (User Request)

@@ -23,7 +23,12 @@ const CategorySlider: React.FC<CategorySliderProps> = ({ categories, activeCateg
           >
             <div className={`w-6 h-6 rounded-full overflow-hidden ${isActive ? 'bg-white/20' : 'bg-gray-800'}`}>
               <img 
-                src={`https://picsum.photos/seed/${cat}/100/100`} 
+                src={
+                  cat === 'Tudo' ? 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=100&q=80' :
+                  cat === 'Clássicas' ? 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=100&q=80' :
+                  cat === 'Artesanais' ? 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=100&q=80' :
+                  `https://picsum.photos/seed/${cat}/100/100`
+                } 
                 alt={cat}
                 className="w-full h-full object-cover opacity-80"
               />

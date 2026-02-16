@@ -19,6 +19,7 @@ import WalletView from './components/WalletView';
 import ProfileView from './components/ProfileView';
 import TrackingView from './components/TrackingView';
 import AdminView from './components/AdminView';
+import ResponsiveContainer from './components/ResponsiveContainer';
 
 const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<AppView>('home');
@@ -212,8 +213,6 @@ const App: React.FC = () => {
 
   const handleFinalPaymentComplete = () => {
     if (pendingPaymentOrder) {
-      // In real world, we would update Supabase here too
-      // For now, mostly visual
       const updateOrder = async () => {
          await supabase.from('orders').update({ payment_status: 'Pago' }).eq('id', pendingPaymentOrder.id);
          setOrders(prev => prev.map(o => o.id === pendingPaymentOrder.id ? { ...o, paymentStatus: 'Pago' } : o));
@@ -258,87 +257,23 @@ const App: React.FC = () => {
     setCurrentView('payment_selection');
   };
 
-  return (
-    <div className="min-h-screen bg-[#121212] flex flex-col max-w-md mx-auto shadow-2xl relative overflow-hidden pb-24">
-      {/* Toast Overlay */}
-      <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[200] w-[90%] max-w-xs pointer-events-none">
-        {showToast && (
-          <div className="bg-[#1E1E1E] border border-green-500/30 shadow-2xl rounded-2xl p-4 flex items-center gap-3 animate-in slide-in-from-top duration-300 ease-out fill-mode-forwards will-change-transform">
-            <div className="bg-green-500 rounded-full p-1">
-              <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
-            <span className="text-white font-bold text-sm">Pedido realizado com sucesso!</span>
-          </div>
-        )}
-
-        {showAddToast && (
-          <div className="bg-[#1E1E1E] border border-red-500/30 shadow-2xl rounded-2xl p-4 flex items-center gap-3 animate-in slide-in-from-top duration-300 ease-out fill-mode-forwards will-change-transform">
-            <div className="bg-red-600 rounded-full p-1">
-              <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 4v16m8-8H4" />
-              </svg>
-            </div>
-            <span className="text-white font-bold text-sm">Item adicionado ao carrinho!</span>
-          </div>
-        )}
-      </div>
-
-      {/* Global Success Modal for Non-online Payments */}
-      {showFinalSuccessModal && (
-        <div className="fixed inset-0 z-[250] flex items-center justify-center p-6 animate-in fade-in duration-300">
-          <div className="absolute inset-0 bg-black/95 backdrop-blur-md" />
-          <div className="relative w-full max-w-sm bg-[#121212] border border-white/10 p-10 text-center animate-in zoom-in-95 duration-500 ease-out">
-            <div className="relative w-24 h-24 mx-auto mb-8">
-              <div className="absolute inset-0 bg-white/5 rounded-full blur-xl animate-pulse" />
-              <div className="relative w-full h-full border border-white/10 flex items-center justify-center">
-                 <div className="w-16 h-16 bg-white flex items-center justify-center">
-                    <svg className="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 13l4 4L19 7" />
-                    </svg>
-                 </div>
-              </div>
-            </div>
-            <h3 className="text-xl font-bold mb-4 text-white uppercase tracking-widest">Confirmação de Pedido</h3>
-            <p className="text-gray-400 text-xs font-medium leading-relaxed mb-10 uppercase tracking-wide">
-              Sua solicitação foi processada com êxito. O pagamento será realizado no ato da entrega.
-            </p>
-            <div className="space-y-3">
-              <button 
-                onClick={() => { setShowFinalSuccessModal(false); setCurrentView('home'); }}
-                className="w-full bg-white hover:bg-gray-200 text-black py-4 font-bold text-xs uppercase tracking-widest transition-all active:scale-[0.98] flex items-center justify-center gap-2"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                </svg>
-                Novo Pedido
-              </button>
-              <button 
-                onClick={() => { setShowFinalSuccessModal(false); setCurrentView('tracking'); }}
-                className="w-full bg-transparent border border-white/10 hover:bg-white/5 text-white py-4 font-bold text-xs uppercase tracking-widest transition-all active:scale-[0.98]"
-              >
-                Acompanhar Solicitação
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {!['details', 'checkout', 'payment_selection', 'address_selection', 'tracking', 'admin'].includes(currentView) && (
-        <Header 
+  // --- RENDER HELPERS --- //
+  
+  const isMasterViewVisibleOnMobile = ['home'].includes(currentView);
+  
+  // Content for Left Panel (Master)
+  const masterContent = (
+    <div className="flex flex-col h-full overflow-hidden relative">
+       <Header 
           cartCount={cart.reduce((a, b) => a + b.quantity, 0)} 
           onCartClick={() => setIsCartOpen(true)}
           onTrackingClick={() => handleNavigate('tracking')}
           address={deliveryAddress}
           onAddressClick={() => handleNavigate('address_selection')}
         />
-      )}
 
-      <main className="flex-1 px-4 py-2 overflow-y-auto">
-        <div className="animate-in fade-in duration-300 ease-out will-change-opacity">
-          {currentView === 'home' && (
-            <div className="space-y-6">
+        <main className="flex-1 px-4 py-2 overflow-y-auto custom-scrollbar">
+           <div className="animate-in fade-in duration-300 ease-out will-change-opacity space-y-6 pb-24">
               <DeliveryInfo />
                <div className="flex justify-end pr-2">
                   <button onClick={() => setCurrentView('admin')} className="text-[10px] text-gray-800 uppercase hover:text-gray-600">Admin</button>
@@ -392,46 +327,108 @@ const App: React.FC = () => {
                   )}
                 </div>
               </div>
-            </div>
-          )}
-
-          {currentView === 'orders' && <OrdersView orders={orders} onFinishPayment={startPaymentForExistingOrder} />}
-          {currentView === 'payment' && <WalletView />}
-          {currentView === 'profile' && <ProfileView onNavigate={handleNavigate} onEditAddress={() => handleNavigate('address_selection')} />}
-          {currentView === 'tracking' && <TrackingView onBack={() => setCurrentView('home')} latestOrder={orders[0]} />}
-          {currentView === 'details' && selectedPizza && <PizzaDetails pizza={selectedPizza} onBack={() => setCurrentView('home')} onAddToCart={(p, q, c) => addToCart(p, q, c)} />}
-          {currentView === 'checkout' && <CheckoutView items={cart} total={cartTotal} onBack={() => setCurrentView('home')} onComplete={completeOrder} onUpdateQty={updateQuantity} address={deliveryAddress} onNavigate={handleNavigate} />}
-          {currentView === 'payment_selection' && pendingPaymentOrder && <PaymentSelectionView total={pendingPaymentOrder.total} address={deliveryAddress} onBack={() => { clearPendingOrder(); setCurrentView('orders'); }} onPay={() => {}} onNavigate={handleNavigate} onCompletePayment={handleFinalPaymentComplete} onChangeAddress={() => handleNavigate('address_selection')} />}
-          {currentView === 'address_selection' && <AddressSelectionView onBack={() => { if (pendingPaymentOrder) setCurrentView('payment_selection'); else if (previousView === 'checkout') setCurrentView('checkout'); else setCurrentView('home'); setPreviousView(null); }} onSelect={handleAddressSelect} currentAddress={deliveryAddress} />}
-          {currentView === 'admin' && <AdminView onBack={() => setCurrentView('home')} />}
-        </div>
-      </main>
-
-      {!['details', 'checkout', 'payment_selection', 'address_selection', 'tracking', 'admin'].includes(currentView) && (
+           </div>
+        </main>
+        
         <BottomNav activeView={currentView} onNavigate={handleNavigate} />
-      )}
-
-      {isCartOpen && (
-        <CartSheet 
-          items={cart} 
-          onClose={() => setIsCartOpen(false)} 
-          onUpdateQty={updateQuantity}
-          onRemove={removeFromCart}
-          onCheckout={goToCheckout}
-          total={cartTotal}
-        />
-      )}
-
-      {isFilterOpen && (
-        <FilterSheet 
-          sortBy={sortBy}
-          onSortChange={setSortBy}
-          priceFilter={priceFilter}
-          onPriceFilterChange={setPriceFilter}
-          onClose={() => setIsFilterOpen(false)}
-        />
-      )}
     </div>
+  );
+
+  const getDetailClickContent = () => {
+    switch (currentView) {
+      case 'orders': return <OrdersView orders={orders} onFinishPayment={startPaymentForExistingOrder} />;
+      case 'payment': return <WalletView />;
+      case 'profile': return <ProfileView onNavigate={handleNavigate} onEditAddress={() => handleNavigate('address_selection')} />;
+      case 'tracking': return <TrackingView onBack={() => setCurrentView('home')} latestOrder={orders[0]} />;
+      case 'details': return selectedPizza ? <PizzaDetails pizza={selectedPizza} onBack={() => setCurrentView('home')} onAddToCart={(p, q, c) => addToCart(p, q, c)} /> : null;
+      case 'checkout': return <CheckoutView items={cart} total={cartTotal} onBack={() => setCurrentView('home')} onComplete={completeOrder} onUpdateQty={updateQuantity} address={deliveryAddress} onNavigate={handleNavigate} />;
+      case 'payment_selection': return pendingPaymentOrder ? <PaymentSelectionView total={pendingPaymentOrder.total} address={deliveryAddress} onBack={() => { clearPendingOrder(); setCurrentView('orders'); }} onPay={() => {}} onNavigate={handleNavigate} onCompletePayment={handleFinalPaymentComplete} onChangeAddress={() => handleNavigate('address_selection')} /> : null;
+      case 'address_selection': return <AddressSelectionView onBack={() => { if (pendingPaymentOrder) setCurrentView('payment_selection'); else if (previousView === 'checkout') setCurrentView('checkout'); else setCurrentView('home'); setPreviousView(null); }} onSelect={handleAddressSelect} currentAddress={deliveryAddress} />;
+      case 'admin': return <AdminView onBack={() => setCurrentView('home')} />;
+      default: return null;
+    }
+  };
+
+  const getDesktopDetailView = () => {
+    if (currentView !== 'home') {
+       return getDetailClickContent();
+    }
+    if (cart.length > 0) {
+      return (
+        <div className="w-full max-w-md h-full bg-[#1E1E1E] rounded-[2.5rem] p-6 border border-white/5 animate-in slide-in-from-right">
+           <CartSheet 
+             items={cart} 
+             onClose={() => {}} 
+             onUpdateQty={updateQuantity} 
+             onRemove={removeFromCart} 
+             onCheckout={goToCheckout} 
+             total={cartTotal}
+             isInline={true}
+           />
+        </div>
+      );
+    }
+    return null;
+  };
+
+  return (
+    <ResponsiveContainer 
+      detailView={getDesktopDetailView()}
+      showDetailOnDesktop={true}
+    >
+        {/* Mobile View Logic */}
+        <div className="lg:hidden h-full w-full">
+           {currentView === 'home' ? masterContent : getDetailClickContent()}
+           
+           {isCartOpen && currentView === 'home' && (
+              <CartSheet 
+                items={cart} 
+                onClose={() => setIsCartOpen(false)} 
+                onUpdateQty={updateQuantity}
+                onRemove={removeFromCart}
+                onCheckout={goToCheckout}
+                total={cartTotal}
+              />
+            )}
+             {isFilterOpen && (
+              <FilterSheet 
+                sortBy={sortBy}
+                onSortChange={setSortBy}
+                priceFilter={priceFilter}
+                onPriceFilterChange={setPriceFilter}
+                onClose={() => setIsFilterOpen(false)}
+              />
+            )}
+            
+             <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[200] w-[90%] max-w-xs pointer-events-none">
+              {showToast && (
+                <div className="bg-[#1E1E1E] border border-green-500/30 shadow-2xl rounded-2xl p-4 flex items-center gap-3 animate-in slide-in-from-top duration-300">
+                  <span className="text-white font-bold text-sm">Pedido realizado com sucesso!</span>
+                </div>
+              )}
+              {showAddToast && (
+                <div className="bg-[#1E1E1E] border border-red-500/30 shadow-2xl rounded-2xl p-4 flex items-center gap-3 animate-in slide-in-from-top duration-300">
+                  <span className="text-white font-bold text-sm">Item adicionado ao carrinho!</span>
+                </div>
+              )}
+            </div>
+             {showFinalSuccessModal && (
+                <div className="fixed inset-0 z-[250] flex items-center justify-center p-6 bg-black/95 backdrop-blur-md">
+                    <div className="bg-[#121212] border border-white/10 p-10 text-center rounded-3xl">
+                      <h3 className="text-xl font-bold text-white mb-4">CONFIRMAÇÃO</h3>
+                      <p className="text-gray-400 mb-6">Pedido recebido com sucesso.</p>
+                      <button onClick={() => { setShowFinalSuccessModal(false); setCurrentView('home'); }} className="bg-white text-black px-6 py-3 rounded-xl font-bold">Novo Pedido</button>
+                    </div>
+                </div>
+             )}
+        </div>
+
+        {/* Desktop View Logic */}
+        <div className="hidden lg:block h-full w-full">
+            {masterContent}
+        </div>
+
+    </ResponsiveContainer>
   );
 };
 
